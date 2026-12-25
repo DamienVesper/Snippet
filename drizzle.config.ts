@@ -7,7 +7,7 @@ import { defineConfig } from "drizzle-kit";
 
 import { ConfigManager } from "#lib/utils/ConfigManager.ts";
 
-const config = await new ConfigManager("./").load();
+const config = await new ConfigManager("../../../").load();
 
 export default defineConfig({
     out: "./build/drizzle",
