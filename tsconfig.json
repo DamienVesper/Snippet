@@ -4,5 +4,5 @@
   "compilerOptions": {
     "strict": true
   },
-  "include": ["src", "drizzle.config.ts", "vite.config.ts", "config.d.ts"]
+  "include": ["src", "drizzle.config.ts", "vite.config.ts"]
 }

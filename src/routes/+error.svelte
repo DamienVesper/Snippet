@@ -7,7 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     const { error } = $props();
 </script>
 
-<main class="text-center">
-    <h1 class="mt-5 text-2xl">{error.status}</h1>
-    <h3 class="text-lg">{error.message}</h3>
+<main class="text-center text-white">
+    <h1 class="mt-5 text-8xl font-bold">{error.status}</h1>
+    <h3 class="text-xl">{error.message}</h3>
 </main>

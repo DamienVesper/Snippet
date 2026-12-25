@@ -51,7 +51,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 method="POST"
                 class="flex w-full gap-3"
                 enctype="multipart/form-data"
-                use:enhance
+                {@attach enhance()}
             >
                 <input
                     type="file"

@@ -8,7 +8,7 @@ import { pgTable } from "drizzle-orm/pg-core";
 
 import { UserRole, UserStatus } from "#lib/types/enums.ts";
 
-import { userRole, userStatus } from "./_constants.ts";
+import { userRole, userStatus } from "../constants.ts";
 
 export const User = pgTable("user", t => ({
     id: t.integer().generatedAlwaysAsIdentity().primaryKey(),

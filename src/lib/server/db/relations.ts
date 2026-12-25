@@ -5,9 +5,9 @@
 
 import { defineRelations } from "drizzle-orm";
 
-import { Media } from "./Media.ts";
-import { Session } from "./Session.ts";
-import { User } from "./User.ts";
+import { Media } from "./models/Media.ts";
+import { Session } from "./models/Session.ts";
+import { User } from "./models/User.ts";
 
 export const relations = defineRelations({ Media, Session, User }, r => ({
     Media: {

@@ -9,8 +9,6 @@
       }
     }
   ],
-
-  // Rules
   "arrowParens": "avoid",
   "htmlWhitespaceSensitivity": "ignore",
   "printWidth": 120,

@@ -7,8 +7,8 @@ import { fail, type Actions } from "@sveltejs/kit";
 import { desc, eq } from "drizzle-orm";
 
 import { db } from "#lib/server/db.ts";
-import { Media } from "#lib/server/models/Media.ts";
-import { User } from "#lib/server/models/User.ts";
+import { Media } from "#lib/server/db/models/Media.ts";
+import { User } from "#lib/server/db/models/User.ts";
 
 import type { PageServerLoad } from "./$types";
 
@@ -22,6 +22,7 @@ export const load: PageServerLoad = async ({ locals }) => {
             createdAt: Media.createdAt,
             discordId: User.discordId,
             filename: Media.filename,
+            mimeType: Media.mimeType,
             name: Media.name,
             size: Media.size,
             username: User.username

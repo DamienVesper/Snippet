@@ -4,21 +4,8 @@
  */
 
 import { DATABASE_URL } from "$app/env/private";
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import { drizzle } from "drizzle-orm/bun-sql";
 
-import { logger } from "./logger.ts";
+import { relations } from "#lib/server/db/relations.ts";
 
-const pool = new Pool({
-    connectionString: DATABASE_URL
-});
-
-pool.on("connect", () => {
-    logger.info("PostgreSQL", "Connected to database.");
-});
-
-pool.on("error", err => {
-    logger.error("PostgreSQL", err.stack ?? err.message);
-});
-
-export const db = drizzle({ client: pool });
+export const db = drizzle(DATABASE_URL, { relations });

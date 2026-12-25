@@ -7,8 +7,8 @@ import { fail, type Actions } from "@sveltejs/kit";
 import { asc, count, eq } from "drizzle-orm";
 
 import { db } from "#lib/server/db.ts";
-import { Media } from "#lib/server/models/Media.ts";
-import { User } from "#lib/server/models/User.ts";
+import { Media } from "#lib/server/db/models/Media.ts";
+import { User } from "#lib/server/db/models/User.ts";
 import { UserStatus } from "#lib/types/enums.ts";
 
 import type { PageServerLoad } from "./$types";

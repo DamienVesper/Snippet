@@ -8,8 +8,8 @@ SPDX-License-Identifier: AGPL-3.0-only
     import { enhance } from "$app/forms";
     import Trash from "@lucide/svelte/icons/trash";
 
-    import type { MediaType } from "#lib/server/models/Media.ts";
-    import type { UserType } from "#lib/server/models/User.ts";
+    import type { MediaType } from "#lib/server/db/models/Media.ts";
+    import type { UserType } from "#lib/server/db/models/User.ts";
     import { helpers } from "#lib/utils/helpers.ts";
 
     // oxfmt-ignore
@@ -36,14 +36,15 @@ SPDX-License-Identifier: AGPL-3.0-only
         target="_blank"
         class="relative flex aspect-video flex-col items-center justify-center gap-[0.35rem] overflow-hidden bg-background-hover"
     >
-        <!-- TODO: Find better way to determine video vs. img vs. document files. -->
-        {#if media.mimeType.startsWith("video/")}
+        {#if media.mimeType?.startsWith("video/")}
             <!-- svelte-ignore a11y_media_has_caption -->
             <video src="/i/{media.filename}" preload="metadata" class="h-full w-full max-w-full"></video>
-        {:else if media.mimeType.startsWith("image/")}
+        {:else if media.mimeType?.startsWith("image/")}
             <img src="/i/{media.filename}" alt="" loading="lazy" class="h-full w-full max-w-full" />
         {:else}
-            <span class="h-full w-full text-secondary">No preview available.</span>
+            <div class="flex h-full w-full items-center justify-center">
+                <span class="text-secondary">No preview available.</span>
+            </div>
         {/if}
     </a>
     <div class="px-4 py-[0.85rem]">
@@ -76,7 +77,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 method="POST"
                 enctype="multipart/form-data"
                 class="mt-2 flex items-center text-xs text-secondary"
-                use:enhance
+                {@attach enhance()}
             >
                 <input type="hidden" name="target" value={media.filename} />
                 <div class="flex items-center gap-1">

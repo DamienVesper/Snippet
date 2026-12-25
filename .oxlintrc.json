@@ -6,6 +6,10 @@
     "node": true
   },
   "ignorePatterns": ["**/build", "**/drizzle", "**/node_modules"],
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
   "plugins": ["eslint", "import", "oxc", "typescript"],
   "rules": {
     // ESLint

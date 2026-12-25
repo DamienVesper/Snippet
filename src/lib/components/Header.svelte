@@ -37,7 +37,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 >
                     Settings
                 </a>
-                <form action="/auth/logout" method="POST" use:enhance>
+                <form action="/auth/logout" method="POST" {@attach enhance()}>
                     <button
                         type="submit"
                         class="rounded-lg border border-border bg-background-hover px-3 py-[0.45rem] text-sm font-semibold hover:bg-border"

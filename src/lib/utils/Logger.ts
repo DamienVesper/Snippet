@@ -5,10 +5,10 @@
 
 import { styleText } from "node:util";
 
-import type { Config } from "../../configType.d.ts";
+import type { Config } from "../types/config.d.ts";
 
 /**
- * Custom logger. Cannot be used on the client.
+ * Custom logger. Do not use this outside of a Node-like environment.
  */
 export class Logger {
     constructor(protected readonly config: Config["logging"]) {}
@@ -27,14 +27,11 @@ export class Logger {
             const minute = time.getMinutes().toString().padStart(2, "0");
             const hour = time.getHours().toString();
 
-            const day = time.getDate().toString();
-            const month = (time.getMonth() + 1).toString();
-            const year = time.getFullYear().toString();
+            const day = time.getDate().toString().padStart(2, "0");
+            const month = (time.getMonth() + 1).toString().padStart(2, "0");
+            const year = time.getFullYear().toString().padStart(2, "0");
 
-            message += styleText(
-                "dim",
-                `${month.padStart(2, "0")}/${day.padStart(2, "0")}/${year.padStart(2, "0")} ${hour.padStart(2, "0")}:${minute}:${second}`
-            );
+            message += styleText(["reset", "dim"], `${month}/${day}/${year} ${hour}:${minute}:${second}`);
             message += styleText("dim", " | ");
         }
 

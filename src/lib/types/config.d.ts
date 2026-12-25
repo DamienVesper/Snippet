@@ -3,25 +3,14 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import type { DeepPartial } from "#lib/utils/util.ts";
+import type { DeepPartial } from "./utils/util.ts";
 
 export interface Config {
     /**
-     * Vite dev server configuration.
+     * The name of the application. Used in the header of all pages.
+     * @default "Snippet"
      */
-    vite: {
-        /**
-         * The network interface(s) to bind to. `0.0.0.0` binds to all interfaces.
-         * @default "127.0.0.1"
-         */
-        host: string;
-        /**
-         * The port to run the dev server on.
-         * @default 3000
-         */
-        port: number;
-    };
-
+    name: string;
     /**
      * Logging configuration.
      */
@@ -55,7 +44,7 @@ export interface Config {
          */
         clientWebhook?: string;
         /**
-         * Webhook to log server errors.
+         * Webhook to log bot + SSR errors.
          */
         serverWebhook?: string;
     };
@@ -64,24 +53,19 @@ export interface Config {
      */
     database: {
         /**
-         * Whether to enable database support. Disabling this will cause all database-related API routes to return a `503`.
-         * @default false
-         */
-        enabled: boolean;
-        /**
          * @default "127.0.0.1"
          */
         host: string;
         /**
-         * @default "snippet"
+         * @default "root"
          */
         user: string;
         /**
-         * @default "snippet"
+         * @default "password"
          */
         password: string;
         /**
-         * @default "snippet"
+         * @default "database"
          */
         database: string;
         /**
@@ -125,10 +109,6 @@ export interface Config {
          */
         maxPermanentSize: number;
     };
-    /**
-     * Secrets
-     */
-    secrets: Record<never, never>;
 }
 
 export type PartialConfig = DeepPartial<Config>;

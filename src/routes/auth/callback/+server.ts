@@ -9,7 +9,7 @@ import type { APIUser, RESTPostOAuth2AccessTokenResult } from "discord-api-types
 
 import { createSession, generateToken } from "#lib/server/auth.ts";
 import { db } from "#lib/server/db.ts";
-import { User } from "#lib/server/models/User.ts";
+import { User } from "#lib/server/db/models/User.ts";
 import { helpers } from "#lib/utils/helpers.ts";
 
 import type { RequestHandler } from "./$types";

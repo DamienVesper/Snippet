@@ -69,13 +69,17 @@ SPDX-License-Identifier: AGPL-3.0-only
                         </td>
                         <td class="text-center">
                             <button
-                                class="cursor-default rounded-sm px-2 py-1 text-xs font-semibold"
-                                class:text-success={user.status === UserStatus.Verified}
-                                class:bg-success-bg={user.status === UserStatus.Verified}
-                                class:text-warning={user.status === UserStatus.Unverified}
-                                class:bg-warning-bg={user.status === UserStatus.Unverified}
-                                class:text-danger={user.status === UserStatus.Suspended}
-                                class:bg-danger-bg={user.status === UserStatus.Suspended}
+                                class={[
+                                    "cursor-default rounded-sm px-2 py-1 text-xs font-semibold",
+                                    {
+                                        "text-success": user.status === UserStatus.Verified,
+                                        "bg-success-bg": user.status === UserStatus.Verified,
+                                        "text-warning": user.status === UserStatus.Unverified,
+                                        "bg-warning-bg": user.status === UserStatus.Unverified,
+                                        "text-danger": user.status === UserStatus.Suspended,
+                                        "bg-danger-bg": user.status === UserStatus.Suspended
+                                    }
+                                ]}
                                 disabled
                             >
                                 {helpers.capitalize(user.status)}
@@ -92,7 +96,12 @@ SPDX-License-Identifier: AGPL-3.0-only
                             {:else}
                                 <div class="flex justify-center gap-1">
                                     {#if user.status === UserStatus.Unverified}
-                                        <form action="?/verify" method="POST" enctype="multipart/form-data" use:enhance>
+                                        <form
+                                            action="?/verify"
+                                            method="POST"
+                                            enctype="multipart/form-data"
+                                            {@attach enhance()}
+                                        >
                                             <input type="hidden" name="target" value={user.discordId} />
                                             <button
                                                 type="submit"
@@ -107,7 +116,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                 action="?/suspend"
                                                 method="POST"
                                                 enctype="multipart/form-data"
-                                                use:enhance
+                                                {@attach enhance()}
                                             >
                                                 <input type="hidden" name="target" value={user.discordId} />
                                                 <button
@@ -122,7 +131,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                                                 action="?/verify"
                                                 method="POST"
                                                 enctype="multipart/form-data"
-                                                use:enhance
+                                                {@attach enhance()}
                                             >
                                                 <input type="hidden" name="target" value={user.discordId} />
                                                 <button
@@ -134,7 +143,12 @@ SPDX-License-Identifier: AGPL-3.0-only
                                             </form>
                                         {/if}
                                     {/if}
-                                    <form action="?/delete" method="POST" enctype="multipart/form-data" use:enhance>
+                                    <form
+                                        action="?/delete"
+                                        method="POST"
+                                        enctype="multipart/form-data"
+                                        {@attach enhance()}
+                                    >
                                         <input type="hidden" name="target" value={user.discordId} />
                                         <button
                                             type="submit"

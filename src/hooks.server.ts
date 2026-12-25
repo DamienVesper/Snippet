@@ -15,8 +15,8 @@ import path from "node:path";
 
 import { validateSession } from "#lib/server/auth.ts";
 import { db } from "#lib/server/db.ts";
+import { Media } from "#lib/server/db/models/Media.ts";
 import { logger } from "#lib/server/logger.ts";
-import { Media } from "#lib/server/models/Media.ts";
 import { UserRole } from "#lib/types/enums.ts";
 
 const hiddenPaths = ["/admin", "/dashboard", "/settings"];

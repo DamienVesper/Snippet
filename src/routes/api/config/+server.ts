@@ -5,10 +5,11 @@
 
 import { error } from "@sveltejs/kit";
 
+import config from "#lib/server/config.ts";
+
 import type { RequestHandler } from "./$types";
 
 import ShareXConfig from "../../../../ShareX.json" with { type: "json" };
-import { config } from "../../../config.ts";
 
 export const GET: RequestHandler = async ({ locals }) => {
     if (!locals.user) throw error(403, "User is not logged in.");

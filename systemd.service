@@ -6,7 +6,7 @@ Type=simple
 WorkingDirectory=/opt/Snippet
 Environment="BODY_SIZE_LIMIT=Infinity"
 Environment="PORT=1234"
-ExecStart=/usr/bin/node build/index.js
+ExecStart=/root/.bun/bin/bun start
 Restart=on-failure
 
 [Install]

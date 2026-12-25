@@ -6,8 +6,8 @@
 import { count } from "drizzle-orm";
 
 import { db } from "#lib/server/db.ts";
-import { Media } from "#lib/server/models/Media.ts";
-import { User } from "#lib/server/models/User.ts";
+import { Media } from "#lib/server/db/models/Media.ts";
+import { User } from "#lib/server/db/models/User.ts";
 
 import type { PageServerLoad } from "./$types";
 

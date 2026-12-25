@@ -6,8 +6,8 @@
 import { eq } from "drizzle-orm";
 
 import { db } from "#lib/server/db.ts";
-import { Session, type SessionType } from "#lib/server/models/Session.ts";
-import { User, type UserType } from "#lib/server/models/User.ts";
+import { Session, type SessionType } from "#lib/server/db/models/Session.ts";
+import { User, type UserType } from "#lib/server/db/models/User.ts";
 import { helpers } from "#lib/utils/helpers.ts";
 
 /**

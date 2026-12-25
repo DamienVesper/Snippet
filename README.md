@@ -1,11 +1,11 @@
 <div align="center">
     <h1>Snippet</h1>
-    <p>A custom screenshot uploader in Node.js.</p>
+    <p>A custom screenshot uploader in Bun.</p>
     <hr />
 </div>
 
 <div align="center">
-    <img src="https://img.shields.io/badge/node.js%20-%23339933.svg?style=for-the-badge&logo=nodedotjs&logoColor=white">
+    <img src="https://img.shields.io/badge/bun%20-%23000000.svg?style=for-the-badge&logo=bun">
     <img src="https://img.shields.io/badge/typescript-%233178C6?style=for-the-badge&logo=typescript&logoColor=white">
     <img src="https://img.shields.io/badge/svelte-%23FF3E00?style=for-the-badge&logo=svelte&logoColor=white">
     <img src="https://img.shields.io/badge/tailwind-%2306B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
@@ -17,7 +17,6 @@
 ## Prerequisites
 
 - [bun](https://bun.sh)
-- [Node.js](https://nodejs.org)
 - [PostgreSQL](http://postgresql.org)
 
 ## Installation
@@ -31,4 +30,4 @@ bun ci
 ## Contributing
 
 Please follow the conventions found in `COMMIT_FORMAT.md`. Any changes must be made through a pull request.
-History rewrites are permitted on all branches except `master`. Squash / rebase as necessary to maintain a clean PR.
+History rewrites are permitted on all branches except `main`. Squash / rebase as necessary to maintain a clean PR.

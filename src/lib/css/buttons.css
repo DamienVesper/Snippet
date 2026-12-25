@@ -23,6 +23,7 @@
         transition: all 0.25s ease;
     }
 
+    /* TODO: Use for GitHub button. */
     .btn-social {
         display: inline-block;
 
@@ -41,10 +42,5 @@
         background-position: center;
         background-repeat: no-repeat;
         text-align: center;
-    }
-
-    .btn-discord {
-        background-image: url("#lib/img/icons/discord.svg");
-        background-color: var(--color-discord) !important;
     }
 }

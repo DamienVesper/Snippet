@@ -5,6 +5,6 @@
 
 import { Logger } from "#lib/utils/Logger.ts";
 
-import { config } from "../../config.ts";
+import config from "./config.ts";
 
 export const logger = new Logger(config.logging);

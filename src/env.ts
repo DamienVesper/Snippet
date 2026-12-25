@@ -6,11 +6,23 @@
 import { defineEnvVars } from "@sveltejs/kit/env";
 import { z } from "zod";
 
-import { config } from "./config.ts";
+import config from "#lib/server/config.ts";
 
 import pkg from "../package.json" with { type: "json" };
 
 export const variables = defineEnvVars({
+    APP_NAME: {
+        description: "The application name.",
+        schema: z.string().nonoptional().default(config.name),
+        public: true,
+        static: true
+    },
+    APP_DESCRIPTION: {
+        description: "The application description.",
+        schema: z.string().nonoptional().default(pkg.description),
+        public: true,
+        static: true
+    },
     APP_VERSION: {
         description: "The application version.",
         public: true,

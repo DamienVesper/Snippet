@@ -5,14 +5,13 @@
 
 import { defineConfig } from "drizzle-kit";
 
-import { getConfig } from "./src/config.ts";
+import { ConfigManager } from "#lib/utils/ConfigManager.ts";
 
-const isProd = import.meta.dirname.includes("server");
-const config = getConfig(isProd, isProd ? "../../../" : "../");
+const config = await new ConfigManager("./").load();
 
 export default defineConfig({
-    out: "./dist",
-    schema: "./src/lib/server/models",
+    out: "./build/drizzle",
+    schema: "./src/lib/server/db/**/*.ts",
     dialect: "postgresql",
     dbCredentials: {
         url: `postgresql://${config.database.user}:${config.database.password}@${config.database.host}:${config.database.port}/${config.database.database}`
