@@ -8,8 +8,10 @@ on:
       - "**.js"
       - "**.json"
       - "**.md"
+      - "**.svelte"
+      - "**.toml"
       - "**.ts"
-      - "**.yml"
+      - "**.yaml"
   pull_request:
     paths: *paths
 jobs:

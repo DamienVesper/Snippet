@@ -1,7 +1,13 @@
 version = 1
 
 [[annotations]]
-path = ["src/lib/img/favicon.ico"]
+path = "src/lib/img/icons/*.svg"
+precedence = "override"
+SPDX-FileCopyrightText = "Simple Icons Collaborators"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["static/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Damien Vesper <ldamienvesper@gmail.com>"
 SPDX-License-Identifier = "AGPL-3.0-only"
@@ -17,8 +23,8 @@ path = [
     "**/*.json",
     "**/*.lock",
     "**/*.md",
-    "**/*.svg",
-    "**/*.yaml"
+    "**/*.yaml",
+    "**/*.toml"
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "none"
