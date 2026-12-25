@@ -35,9 +35,8 @@ async function saveFile(userId: UserType["id"], request: Request): Promise<strin
     // Note: While I would love to use all 8 characters, the legacy project uses 6.
     const filename = crypto.randomBytes(6).toString("base64url").slice(0, 6) + ext;
     const mimeType =
-        ((await fileTypeFromStream(file.stream()))?.mime ?? file.type.startsWith("text/"))
-            ? "text/plain"
-            : "application/octet-stream";
+        (await fileTypeFromStream(file.stream()))?.mime ??
+        (file.type.startsWith("text/") ? "text/plain" : "application/octet-stream");
 
     await fs.mkdir(MEDIA_PUBLIC_DIR, { recursive: true });
 
